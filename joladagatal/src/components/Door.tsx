@@ -1,16 +1,17 @@
 import { disableInstantTransitions } from "motion/react";
 import { div } from "motion/react-client";
 import { motion } from "framer-motion";
-import { Gift } from "lucide-react";
+import { Gift, Lock } from "lucide-react";
 
 type DoorProps = {
   day: number;
   surprise: string;
   isOpen: boolean;
+  isLocked: boolean;
   onOpen: (day: number) => void;
 };
 
-export function Door({ day, surprise, isOpen, onOpen }: DoorProps) {
+export function Door({ day, surprise, isOpen, isLocked, onOpen }: DoorProps) {
   return (
     <div className="cell">
       <div className="inside">
@@ -26,7 +27,7 @@ export function Door({ day, surprise, isOpen, onOpen }: DoorProps) {
         transition={{ duration: 0.6 }}
         onClick={() => onOpen(day)}
       >
-        {day} <Gift size={18} />
+        {day} {isLocked ? <Lock size={18} /> : <Gift size={18} />}
       </motion.button>
     </div>
   );
