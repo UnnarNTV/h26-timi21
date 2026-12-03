@@ -11,8 +11,6 @@ function App() {
     const date = new Date();
     const currentMonth = date.getMonth();
     const currentDay = date.getDate();
-    console.log("month:", currentMonth);
-    console.log("day:", currentDay);
     return currentMonth === 11 && day <= currentDay;
   }
 
